@@ -1,0 +1,212 @@
+[
+  {
+    "time": "2018-03-06 08:00",
+    "scenario": "historical",
+    "simulated": false,
+    "level": "Low",
+    "confidence": "high",
+    "pm25_pred": 4.200231722017988,
+    "no2_pred": 12.432900304246893,
+    "pm25_next24_pred": 7.058989536653602,
+    "no2_next24max_pred": 20.45017910421101,
+    "p_high": 0.029423576034319172,
+    "alert": false,
+    "actual_next24_class": 0.0,
+    "no2_traffic_delta": 0.0,
+    "recommendations": [
+      "Normal monitoring of the measurement network"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-03-06 08:00",
+    "scenario": "traffic_+30%",
+    "simulated": true,
+    "level": "Low",
+    "confidence": "high",
+    "pm25_pred": 4.245875865900582,
+    "no2_pred": 12.01775709765033,
+    "pm25_next24_pred": 7.038785533608081,
+    "no2_next24max_pred": 20.250055525293135,
+    "p_high": 0.030182573386107872,
+    "alert": false,
+    "actual_next24_class": 0.0,
+    "no2_traffic_delta": 1.034461579187757,
+    "recommendations": [
+      "Normal monitoring of the measurement network"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-03-06 08:00",
+    "scenario": "traffic_-30%",
+    "simulated": true,
+    "level": "Low",
+    "confidence": "high",
+    "pm25_pred": 4.216528514802911,
+    "no2_pred": 13.095582675372933,
+    "pm25_next24_pred": 7.017818845634677,
+    "no2_next24max_pred": 20.773970398756,
+    "p_high": 0.028275506952682758,
+    "alert": false,
+    "actual_next24_class": 0.0,
+    "no2_traffic_delta": -1.0344615791877565,
+    "recommendations": [
+      "Normal monitoring of the measurement network"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-03-06 08:00",
+    "scenario": "pm25_+15",
+    "simulated": true,
+    "level": "High",
+    "confidence": "medium",
+    "pm25_pred": 16.732459048762763,
+    "no2_pred": 11.97624078409933,
+    "pm25_next24_pred": 13.139201234046787,
+    "no2_next24max_pred": 20.499074946184834,
+    "p_high": 0.6172850887160205,
+    "alert": true,
+    "actual_next24_class": 0.0,
+    "no2_traffic_delta": 0.0,
+    "recommendations": [
+      "Increase monitoring of the I-35/I-94 near-road station",
+      "Inform sensitive groups (people with asthma, children, elderly people) - general information, not medical advice",
+      "Publish an information alert for the population",
+      "Anticipate: possible peak forecast at t+1 h, keep active watch"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-03-06 08:00",
+    "scenario": "no2_+45",
+    "simulated": true,
+    "level": "Moderate",
+    "confidence": "medium",
+    "pm25_pred": 8.278037781541025,
+    "no2_pred": 47.33405808411505,
+    "pm25_next24_pred": 7.027923089524002,
+    "no2_next24max_pred": 41.07394333237657,
+    "p_high": 0.04578875664491275,
+    "alert": false,
+    "actual_next24_class": 0.0,
+    "no2_traffic_delta": 0.0,
+    "recommendations": [
+      "Increase monitoring of the I-35/I-94 near-road station",
+      "Inform sensitive groups (people with asthma, children, elderly people) - general information, not medical advice",
+      "Suggest that the authorities consider a temporary reduction of road traffic (traffic management, public transport)",
+      "Anticipate: possible peak forecast at t+1 h, keep active watch"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-03-06 08:00",
+    "scenario": "severe_episode",
+    "simulated": true,
+    "level": "High",
+    "confidence": "medium",
+    "pm25_pred": 29.254554740154184,
+    "no2_pred": 47.362246341446365,
+    "pm25_next24_pred": 12.306854946457033,
+    "no2_next24max_pred": 40.722302239077024,
+    "p_high": 0.892459557185677,
+    "alert": true,
+    "actual_next24_class": 0.0,
+    "no2_traffic_delta": 1.034461579187757,
+    "recommendations": [
+      "Increase monitoring of the I-35/I-94 near-road station",
+      "Inform sensitive groups (people with asthma, children, elderly people) - general information, not medical advice",
+      "Publish an information alert for the population",
+      "Suggest that the authorities consider a temporary reduction of road traffic (traffic management, public transport)",
+      "Anticipate: possible peak forecast at t+1 h, keep active watch"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-05-15 03:00",
+    "scenario": "historical",
+    "simulated": false,
+    "level": "Low",
+    "confidence": "high",
+    "pm25_pred": 7.512396141093962,
+    "no2_pred": 13.227423091561255,
+    "pm25_next24_pred": 6.1336525879134935,
+    "no2_next24max_pred": 22.910282933355766,
+    "p_high": 0.1480310935658823,
+    "alert": false,
+    "actual_next24_class": 1.0,
+    "no2_traffic_delta": 0.0,
+    "recommendations": [
+      "Normal monitoring of the measurement network"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-05-15 03:00",
+    "scenario": "severe_episode",
+    "simulated": true,
+    "level": "High",
+    "confidence": "medium",
+    "pm25_pred": 31.38730865136091,
+    "no2_pred": 47.78898679693172,
+    "pm25_next24_pred": 14.780305794738528,
+    "no2_next24max_pred": 43.1932705351329,
+    "p_high": 0.9664957086928183,
+    "alert": true,
+    "actual_next24_class": 1.0,
+    "no2_traffic_delta": 0.07809368183788168,
+    "recommendations": [
+      "Increase monitoring of the I-35/I-94 near-road station",
+      "Inform sensitive groups (people with asthma, children, elderly people) - general information, not medical advice",
+      "Publish an information alert for the population",
+      "Suggest that the authorities consider a temporary reduction of road traffic (traffic management, public transport)",
+      "Anticipate: possible peak forecast at t+1 h, keep active watch"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-01-05 02:00",
+    "scenario": "historical",
+    "simulated": false,
+    "level": "High",
+    "confidence": "medium",
+    "pm25_pred": 15.353821375713562,
+    "no2_pred": 37.910308134144906,
+    "pm25_next24_pred": 14.727859643743852,
+    "no2_next24max_pred": 37.98330621572151,
+    "p_high": 0.5865379564300524,
+    "alert": true,
+    "actual_next24_class": 2.0,
+    "no2_traffic_delta": 0.0,
+    "recommendations": [
+      "Increase monitoring of the I-35/I-94 near-road station",
+      "Inform sensitive groups (people with asthma, children, elderly people) - general information, not medical advice",
+      "Publish an information alert for the population",
+      "Anticipate: possible peak forecast at t+1 h, keep active watch"
+    ],
+    "n_messages": 7
+  },
+  {
+    "time": "2018-01-05 02:00",
+    "scenario": "traffic_-30%",
+    "simulated": true,
+    "level": "High",
+    "confidence": "high",
+    "pm25_pred": 15.366395988299995,
+    "no2_pred": 37.98916947672434,
+    "pm25_next24_pred": 15.022327781637438,
+    "no2_next24max_pred": 38.02572744558917,
+    "p_high": 0.5910705165089019,
+    "alert": true,
+    "actual_next24_class": 2.0,
+    "no2_traffic_delta": -0.06735300353353117,
+    "recommendations": [
+      "Increase monitoring of the I-35/I-94 near-road station",
+      "Inform sensitive groups (people with asthma, children, elderly people) - general information, not medical advice",
+      "Publish an information alert for the population",
+      "Anticipate: possible peak forecast at t+1 h, keep active watch"
+    ],
+    "n_messages": 7
+  }
+]

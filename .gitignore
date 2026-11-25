@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large Kaggle files (only needed to redo the exploratory analysis):
+# download them with "python main.py download --only kaggle" or from Kaggle
+data/raw/city_hour.csv
+data/raw/futuristic_city_traffic.csv
+data/raw/_*
+
+# Office temporary files
+~$*
+
+# Environment
+.env
+.vscode/
+.DS_Store
+Thumbs.db
