@@ -1,0 +1,50 @@
+Loading air-quality data ...
+Training the LSTM forecasting agent ...
+windows: train=11101 val=2964 test=7372
+epoch 01  train_mse=0.2570  val_mse=0.2607
+epoch 02  train_mse=0.2472  val_mse=0.2539
+epoch 03  train_mse=0.2287  val_mse=0.2242
+epoch 04  train_mse=0.2143  val_mse=0.2144
+epoch 05  train_mse=0.2080  val_mse=0.2076
+epoch 06  train_mse=0.2035  val_mse=0.2098
+epoch 07  train_mse=0.2020  val_mse=0.2069
+epoch 08  train_mse=0.1995  val_mse=0.2064
+epoch 09  train_mse=0.1971  val_mse=0.2064
+epoch 10  train_mse=0.1968  val_mse=0.2118
+epoch 11  train_mse=0.1934  val_mse=0.2042
+epoch 12  train_mse=0.1927  val_mse=0.2058
+epoch 13  train_mse=0.1913  val_mse=0.2086
+epoch 14  train_mse=0.1911  val_mse=0.2054
+epoch 15  train_mse=0.1912  val_mse=0.2068
+epoch 16  train_mse=0.1899  val_mse=0.2068
+epoch 17  train_mse=0.1884  val_mse=0.2056
+epoch 18  train_mse=0.1879  val_mse=0.2098
+epoch 19  train_mse=0.1864  val_mse=0.2070
+epoch 20  train_mse=0.1862  val_mse=0.2100
+epoch 21  train_mse=0.1842  val_mse=0.2103
+epoch 22  train_mse=0.1837  val_mse=0.2089
+epoch 23  train_mse=0.1830  val_mse=0.2121
+epoch 24  train_mse=0.1831  val_mse=0.2102
+epoch 25  train_mse=0.1832  val_mse=0.2142
+  PM2.5_day1   MAE=10.9  R2=0.824  | persistence MAE=11.3
+  NO2_day1     MAE=4.2  R2=0.872  | persistence MAE=4.3
+  PM2.5_day2   MAE=14.4  R2=0.714  | persistence MAE=15.6
+  NO2_day2     MAE=5.6  R2=0.799  | persistence MAE=5.8
+  PM2.5_day3   MAE=15.9  R2=0.658  | persistence MAE=17.7
+  NO2_day3     MAE=6.2  R2=0.752  | persistence MAE=6.6
+Training the logistic-regression alert agent ...
+   {'positive_rate_test': 0.154, 'accuracy': 0.952, 'precision': 0.802, 'recall': 0.914, 'f1': 0.854, 'roc_auc': 0.984, 'baseline_accuracy': 0.946, 'baseline_f1': 0.824, 'baseline_recall': 0.821}
+Training the linear-regression traffic agent ...
+   {'traffic_r2': 0.6541433992042395, 'traffic_mae': 0.09228158787536281, 'pollution_r2_train': 0.5057981725555976, 'pollution_mae_train': 31.049588623045995, 'pollution_r2_test': 0.09355586514442238, 'pollution_mae_test': 31.949886240623876, 'pollution_r2_test_seen_cities': 0.21828218690525014, 'pollution_mae_test_seen_cities': 30.44823307933077, 'nox_coef': 0.5265069088043968} {'peak_restriction': 0.06325578523647946, 'odd_even': 0.373451207537037, 'private_ban': 0.6722121735666665}
+           PM2.5   NO2   NOx    CO  PM2.5_predicted_by_model_%
+City                                                          
+Ahmedabad  -65.4 -70.3 -72.8 -94.8                       -21.7
+Bengaluru  -49.3 -56.6 -52.4 -24.0                       -17.3
+Chennai    -62.1 -51.0 -46.4 -36.3                       -14.9
+Delhi      -49.8 -59.0 -62.0 -42.4                       -19.0
+Hyderabad  -23.6 -29.8 -17.9 -23.5                        -5.0
+Kolkata    -48.4 -64.8 -56.6 -25.1                       -21.7
+Lucknow    -44.4 -57.7 -55.4 -28.8                        -7.5
+Mumbai       5.4 -63.3 -58.0 -77.4                       -87.1
+Saving figures ...
+Done. Models in models/, figures in figures/.
