@@ -1,0 +1,599 @@
+% =============================================================================
+%  Project 12 -- Environmental Monitoring & Air Quality (Multi-Agent System)
+%  Technical report
+%  Compile with:  pdflatex Project12_Report.tex   (run it twice for the table of contents)
+%             or: latexmk -pdf Project12_Report.tex
+%  The folder "figures/" must stay next to this file.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- packages ----------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{xspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+            pdftitle={Project 12 -- Environmental Monitoring \& Air Quality},
+            pdfauthor={BENZETTA Sami, BOUCHATAL Zakaria, HASSINE Imane}]{hyperref}
+
+% ---------- colours, spacing ----------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{accentb}{HTML}{2E75B6}
+\definecolor{grayx}{HTML}{666666}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.15em}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=0.25em,topsep=0.4em,parsep=0pt}
+\graphicspath{{figures/}}
+
+% ---------- headings ----------
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection.}{0.6em}{}
+\titleformat{name=\section,numberless}{\Large\bfseries\color{accent}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{accentb}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+% ---------- table of contents (compact, dotted leaders for sections too) ----------
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{0.45em}
+\setlength{\cftbeforesubsecskip}{0pt}
+
+% ---------- captions ----------
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\captionsetup[table]{position=above}
+
+% ---------- footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\color{grayx}Project 12 -- Environmental Monitoring \& Air Quality \quad$|$\quad \thepage}
+
+% ---------- source-code listing ----------
+\lstset{basicstyle=\ttfamily\small,frame=single,rulecolor=\color{grayx},
+        backgroundcolor=\color{black!4},columns=fullflexible,keepspaces=true,
+        showstringspaces=false,breaklines=true}
+
+% ---------- shortcuts ----------
+\newcommand{\PM}{PM\textsubscript{2.5}\xspace}
+\newcommand{\NOtwo}{NO\textsubscript{2}\xspace}
+\newcommand{\NOx}{NO\textsubscript{x}\xspace}
+\newcommand{\ugm}{\textmu g/m\textsuperscript{3}\xspace}
+\newcommand{\Rsq}{$R^{2}$\xspace}
+\newcommand{\pc}{\,\%\xspace}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% =============================================================================
+%  COVER PAGE
+% =============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{3.2cm}
+{\bfseries\Large\color{accent} DATA MINING PROJECT\par}
+\vspace{0.4cm}
+{\large\color{grayx} 4th Year Engineering\par}
+\vspace{1.6cm}
+{\bfseries\LARGE Project 12\par}
+\vspace{0.5cm}
+{\bfseries\fontsize{26}{32}\selectfont\color{accent} Environmental Monitoring\\[0.2cm]\& Air Quality\par}
+\vspace{0.8cm}
+{\large\itshape A multi-agent system to forecast fine-particle pollution peaks\\
+and coordinate traffic-restriction measures\par}
+\vfill
+{\bfseries\large Technical Report\par}
+\vspace{0.5cm}
+{\color{grayx} Prepared by\par}
+\vspace{0.1cm}
+{\color{accent}\rule{6cm}{0.6pt}\par}
+\vspace{0.4cm}
+{\bfseries\large BENZETTA Sami\par}
+\vspace{0.15cm}
+{\bfseries\large BOUCHATAL Zakaria\par}
+\vspace{0.15cm}
+{\bfseries\large HASSINE Imane\par}
+\vspace{2.2cm}
+{\color{grayx} Academic year 2026 / 2027\par}
+\vspace*{1cm}
+\end{titlepage}
+
+% =============================================================================
+%  TABLE OF CONTENTS
+% =============================================================================
+\pagenumbering{roman}
+\begingroup
+\hypersetup{linkcolor=black}
+\renewcommand{\contentsname}{\Large\bfseries\color{accent}Table of Contents}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{accent}}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+% =============================================================================
+%  ABSTRACT
+% =============================================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Fine particles (\PM) and nitrogen dioxide (\NOtwo) are among the most harmful urban air pollutants. This project builds a multi-agent system that (1)~forecasts the daily concentrations of \PM and \NOtwo for the next three days, (2)~estimates the link between road traffic and pollution, (3)~issues graded health alerts and (4)~chooses a traffic-restriction measure. Each agent embeds one of the models required by the subject: an \textbf{LSTM} network for forecasting, \textbf{linear regression} for the traffic--pollution correlation and \textbf{logistic regression} for health alerts. A coordinator agent combines their messages into a decision. The system is trained on the Kaggle ``Air Quality Data in India'' dataset (26 cities, 2015--2020) and the Kaggle ``Urban Traffic Density in Cities'' dataset, and evaluated on a full year of unseen data (July 2019 -- July 2020). The LSTM forecasts next-day \PM with \Rsq = 0.824 and beats the persistence baseline at every horizon; the alert agent detects 91.4\pc of ``Poor or worse'' days with ROC AUC = 0.984. An interactive interface lets anyone run the agents on dataset days or on their own inputs.
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+\subsection{Context}
+
+Air pollution episodes in large cities build up over a few days: low wind, temperature inversions, seasonal burning and traffic all add up. When a peak can be predicted one to three days in advance, authorities have time to warn the population and to reduce emissions, for example by limiting car traffic. Doing this automatically requires several capabilities that are naturally split between specialised agents: one that predicts, one that understands how traffic affects pollution, one that judges the health risk, and one that decides.
+
+\subsection{Subject requirements}
+
+The subject (Project 12 -- Environmental Surveillance \& Air Quality) asks for:
+\begin{itemize}
+  \item \textbf{Datasets:} Air Quality Data in India / US EPA and Urban Traffic Density (Kaggle).
+  \item \textbf{Objective:} predict fine-particle pollution peaks and coordinate restriction measures.
+  \item \textbf{Techniques:} LSTM (time-series forecasting of \PM/\NOtwo), Linear Regression (correlation with vehicle volume), Logistic Regression (health alerts).
+  \item \textbf{Architecture:} a multi-agent system where the agents integrate these models.
+  \item \textbf{Deliverables:} technical report, documented source code, demonstration.
+\end{itemize}
+
+Table~\ref{tab:requirements} shows how each requirement is covered by this work.
+
+\begin{table}[htbp]
+\centering
+\caption{Mapping between the subject requirements and the project.}
+\label{tab:requirements}
+\begin{tabularx}{\textwidth}{L{0.42\textwidth}Y}
+\toprule
+\textbf{Requirement} & \textbf{Where it is implemented}\\
+\midrule
+LSTM forecasting of \PM/\NOtwo & Forecasting Agent -- \file{agents/forecast\_agent.py}\\
+Linear regression with vehicle volume & Traffic Correlation Agent -- \file{agents/traffic\_agent.py}\\
+Logistic regression for health alerts & Health Alert Agent -- \file{agents/alert\_agent.py}\\
+Coordinate restriction measures & Coordinator Agent -- \file{agents/coordinator.py}\\
+Documented source code & \file{agents/}, \file{train.py}, \file{test\_agents.py}, \file{README.md}\\
+Demonstration & Interactive interface -- \file{app.py} (Streamlit)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Datasets}
+% =============================================================================
+\subsection{Air Quality Data in India (2015--2020)}
+
+We use the daily city-level file \file{city\_day.csv}: 29,531 rows (one per city and day after filling the calendar), 26 Indian cities, from 2015-01-01 to 2020-07-01. Each row gives the daily mean of \PM, PM\textsubscript{10}, NO, \NOtwo, \NOx, NH\textsubscript{3}, CO, SO\textsubscript{2}, O\textsubscript{3}, benzene, toluene and xylene, plus the Indian AQI and its category (Good, Satisfactory, Moderate, Poor, Very Poor, Severe). The hourly and station-level files of the same dataset were explored but not needed, because the forecasts and alerts are daily.
+
+Missing values are frequent (Table~\ref{tab:missing}). PM\textsubscript{10} is missing 35.4\pc of the time, so it was not used as a model input.
+
+\begin{table}[htbp]
+\centering
+\caption{Share of missing daily values after interpolation of short gaps.}
+\label{tab:missing}
+\small
+\begin{tabular}{@{}l*{8}{c}@{}}
+\toprule
+\textbf{Variable} & \textbf{\PM} & \textbf{\NOtwo} & \textbf{\NOx} & \textbf{CO} & \textbf{SO\textsubscript{2}} & \textbf{O\textsubscript{3}} & \textbf{PM\textsubscript{10}} & \textbf{AQI}\\
+\midrule
+Missing share & 13.4\pc & 9.5\pc & 12.5\pc & 4.4\pc & 10.1\pc & 10.5\pc & 35.4\pc & 12.2\pc\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Urban Traffic Density in Cities}\label{sec:data-traffic}
+
+The file \file{futuristic\_city\_traffic.csv} contains 1,219,567 records with: city, vehicle type, weather, economic condition, day of week, hour of day, speed, peak-hour flag, random-event flag, energy consumption and \textbf{traffic density} (the target used here). The fleet is made of autonomous vehicles (62.1\pc), drones (25.0\pc), flying cars (6.5\pc) and cars (6.4\pc).
+
+\textbf{Important observation.} This traffic dataset is synthetic: it describes six imaginary cities (MetropolisX, AquaCity, SolarisVille, \ldots) and has no calendar date. It therefore cannot be matched row by row with the Indian air-quality measurements. We checked this directly: joining both datasets on (day of week, hour of day) gives a correlation of about 0.01 between traffic density and \NOtwo or \PM, i.e.\ no usable signal. Section~\ref{sec:traffic} explains how the Traffic Correlation Agent was designed around this limitation instead of hiding it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\textwidth]{traffic_profile.png}
+\caption{Mean traffic density by vehicle type and by hour of day (traffic dataset).}
+\label{fig:traffic}
+\end{figure}
+
+% =============================================================================
+\section{Multi-Agent Architecture}
+% =============================================================================
+
+The system has four agents. Each agent has one job, its own model and communicates only through messages (sender, receiver, content). The Coordinator Agent orchestrates the exchange and keeps a log of all messages, which is visible in the interface.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{architecture.png}
+\caption{Architecture of the multi-agent system and messages exchanged.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Role of each agent.}
+\label{tab:agents}
+\small
+\begin{tabularx}{\textwidth}{L{0.19\textwidth}L{0.16\textwidth}YY}
+\toprule
+\textbf{Agent} & \textbf{Model} & \textbf{Input} & \textbf{Output}\\
+\midrule
+Forecasting Agent & LSTM (PyTorch) & 14 days of \PM, \NOtwo, NO, \NOx, CO, SO\textsubscript{2}, O\textsubscript{3} & \PM and \NOtwo for days $+1$, $+2$, $+3$\\
+Traffic Correlation Agent & 2 $\times$ Linear Regression & Traffic conditions; forecast \PM, \NOtwo, \NOx & Traffic cut of each measure and its effect on \PM / \NOtwo\\
+Health Alert Agent & Logistic Regression & Today's pollutants + LSTM forecast & P(tomorrow AQI $\geq$ Poor), alert level 0--3\\
+Coordinator Agent & Decision rules & Messages of the 3 agents & Alert + chosen restriction measure\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Processing sequence for one city and one day:}
+\begin{enumerate}
+  \item The environment sends the last 14 days of measurements to the Forecasting Agent.
+  \item The Forecasting Agent sends its 3-day forecast to the Health Alert Agent and to the Traffic Correlation Agent.
+  \item The Health Alert Agent sends the probability of a `Poor or worse' day and the alert level to the Coordinator.
+  \item The Traffic Correlation Agent sends the expected effect of every restriction measure to the Coordinator.
+  \item The Coordinator selects the measure and publishes the plan (alert level, advice, measure, expected effect).
+\end{enumerate}
+
+% =============================================================================
+\section{Data Preparation}
+% =============================================================================
+\begin{itemize}
+  \item \textbf{Continuous calendar:} for each city, missing dates were added so that day $t+1$ always follows day $t$.
+  \item \textbf{Gap filling:} gaps of at most 5 consecutive days were filled by linear interpolation inside each city. Longer gaps were left empty and every window touching them was discarded (no invented data).
+  \item \textbf{Transformation:} pollutant concentrations are strongly right-skewed, so the LSTM and the logistic regression use $\log(1+x)$, then standardisation with the mean and standard deviation of the training period only.
+  \item \textbf{Season:} the day of the year is encoded as sin and cos so that 31 December and 1 January are close.
+  \item \textbf{Chronological split (no look-ahead):} training = 2015 $\rightarrow$ 31 Dec 2018, validation = 1 Jan $\rightarrow$ 30 Jun 2019, test = 1 Jul 2019 $\rightarrow$ 1 Jul 2020. The test year includes the winter smog season and the COVID-19 lockdown, which makes it a demanding test.
+  \item \textbf{Labels for the alert agent:} tomorrow's AQI category, shifted by one day inside each city; positive class = Poor, Very Poor or Severe (AQI $>$ 200).
+\end{itemize}
+
+% =============================================================================
+\section{Agent 1 -- Forecasting Agent (LSTM)}
+% =============================================================================
+\subsection{Model}
+
+An LSTM (Long Short-Term Memory) is a recurrent neural network that reads a sequence step by step and keeps a memory of what matters. Here it reads 14 days $\times$ 9 features (7 pollutants + 2 season features). Its last hidden state goes through a small dense layer that outputs 6 values: \PM and \NOtwo for days $+1$, $+2$ and $+3$ (direct multi-horizon forecasting).
+\begin{itemize}
+  \item 2 stacked LSTM layers, 64 hidden units, dropout 0.2; dense head $64 \rightarrow 32 \rightarrow 6$.
+  \item \textbf{Residual design:} the network predicts the change relative to the last observed day, which makes learning easier because tomorrow is usually close to today.
+  \item Loss: mean squared error; optimiser Adam (learning rate 0.001, halved every 10 epochs); batch 256; 25 epochs; the weights with the lowest validation loss are kept.
+  \item Sliding windows: 11,101 for training, 2,964 for validation, 7,372 for test.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.66\textwidth]{lstm_loss.png}
+\caption{Training and validation loss of the LSTM.}
+\label{fig:loss}
+\end{figure}
+
+\subsection{Results}
+
+The LSTM is compared with the \textbf{persistence baseline} (``tomorrow = today''), which is a hard baseline for air quality because pollution changes slowly.
+
+\begin{table}[htbp]
+\centering
+\caption{Forecasting results on the test year (July 2019 -- July 2020).}
+\label{tab:forecast}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Target} & \textbf{MAE (\ugm)} & \textbf{RMSE} & \textbf{\Rsq} & \textbf{Persistence MAE} & \textbf{Persistence \Rsq}\\
+\midrule
+\PM -- day $+1$ & 10.9 & 19.0 & 0.824 & 11.3 & 0.800\\
+\PM -- day $+2$ & 14.4 & 24.2 & 0.714 & 15.6 & 0.635\\
+\PM -- day $+3$ & 15.9 & 26.5 & 0.658 & 17.7 & 0.523\\
+\midrule
+\NOtwo -- day $+1$ & 4.2 & 8.0 & 0.872 & 4.3 & 0.861\\
+\NOtwo -- day $+2$ & 5.6 & 10.0 & 0.799 & 5.8 & 0.770\\
+\NOtwo -- day $+3$ & 6.2 & 11.1 & 0.752 & 6.6 & 0.704\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The LSTM is better than persistence at every horizon. The gain is small for day $+1$ (\PM MAE 10.9 vs 11.3) and grows with the horizon (day $+3$: 15.9 vs 17.7; \Rsq 0.658 vs 0.523), which is where a learned model is most useful.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\textwidth]{lstm_delhi_test.png}
+\caption{Delhi, test period: measured \PM and LSTM next-day forecast.}
+\label{fig:delhi}
+\end{figure}
+
+Figure~\ref{fig:delhi} shows that the LSTM follows the seasonal cycle and most episodes in Delhi, but it underestimates the most extreme one-day spikes (for example the post-Diwali peak of early November 2019, above 500~\ugm). Such spikes are caused by sudden events (fireworks, crop burning) that are not visible in the previous 14 days of measurements.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{lstm_scatter.png}
+\caption{Forecast vs measured next-day \PM (3,000 random test windows).}
+\label{fig:scatter}
+\end{figure}
+
+% =============================================================================
+\section{Agent 2 -- Traffic Correlation Agent (Linear Regression)}\label{sec:traffic}
+% =============================================================================
+
+This agent answers the question: ``if we reduce traffic, how much will pollution drop?''. Because the two datasets cannot be joined (Section~\ref{sec:data-traffic}), the agent chains two linear regressions, each trained on the dataset where its variables really exist.
+
+\subsection{Model A -- traffic density}
+
+Traffic Density = linear function of city, vehicle type, weather, economic condition, day of week (one-hot encoded), hour of day (sin/cos), peak-hour flag and random-event flag. Speed and energy consumption were excluded because they are consequences of traffic, not causes.
+
+On a 20\pc hold-out set the model reaches \textbf{\Rsq = 0.654} and MAE = 0.092. The most important factors are the city, the economic condition (recession strongly reduces density) and the vehicle type; the hour of day has only a small effect in this dataset (Figure~\ref{fig:traffic}).
+
+\textbf{Using the model for restriction measures.} For a given context (city profile, weather, economy, day), the agent predicts the density of every vehicle type for each of the 24 hours, weights it by the share of that vehicle type in the fleet, and sums it into a daily traffic volume index. A measure multiplies the volume of passenger cars (car, autonomous vehicle, flying car; drones are treated as delivery/service traffic and exempted). The traffic cut is the relative drop of the index:
+
+\begin{table}[htbp]
+\centering
+\caption{Traffic reduction computed by Model A (MetropolisX profile, clear weather, stable economy, Monday).}
+\label{tab:measures}
+\small
+\begin{tabular}{@{}L{0.3\textwidth}L{0.33\textwidth}c@{}}
+\toprule
+\textbf{Measure} & \textbf{Rule} & \textbf{Traffic volume cut}\\
+\midrule
+Peak-hour restriction & Cars $-50\pc$ during peak hours & 6.3\pc\\
+Odd-even plate scheme & Cars $-50\pc$ all day & 37.3\pc\\
+Non-essential car ban & Cars $-90\pc$ all day & 67.2\pc\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model B -- \texorpdfstring{\PM}{PM2.5} and traffic emissions}
+
+The Indian data has no vehicle counts, but it has \NOx (NO + \NOtwo), the standard tracer of road-traffic exhaust. Model B is:
+\[
+  \text{PM}_{2.5} \;=\; a \times \text{NO}_{x} \;+\; \text{city effect} \;+\; \text{month effect} \;+\; b
+\]
+The city and month terms absorb everything that is not traffic (geography, season, crop burning, dust), so the coefficient $a$ measures how \PM moves with traffic \NOx inside the same city and season. Fitted value: \textbf{$a$ = 0.527~\ugm of \PM per ppb of \NOx}. The plain correlation between \NOx and \PM is $r$ = 0.42 (\NOtwo: 0.38). CO was tested and dropped: Ahmedabad reports CO values about ten times higher than every other city, which produced a negative, meaningless coefficient.
+
+\Rsq is 0.506 on the training period and 0.218 on the test year for cities present in training (0.094 including cities that only appear after 2018). Model B is therefore not a good predictor of \PM on its own -- this is expected, since most \PM does not come from traffic -- but its role is to estimate the traffic-linked share, not to forecast. Forecasting is the LSTM's job.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{pm25_vs_nox.png}
+\caption{Daily \PM versus \NOx (4,000 random city-days).}
+\label{fig:nox}
+\end{figure}
+
+\textbf{Chaining A and B.} For a measure with traffic cut $r$, the agent assumes that traffic \NOx falls by the same fraction $r$, so the expected \PM drop is $r \times a \times \text{NO}_{x}$, and \NOtwo falls at most by $r \times \text{NO}_{2}$ (upper bound).
+
+\subsection{Validation with the 2020 lockdown}
+
+The COVID-19 lockdown in India (from 25 March 2020) is a natural experiment: road traffic collapsed. We compared 1 April -- 15 May 2020 with the same period of 2019 and asked Model B how much \PM should drop given the observed \NOx drop.
+
+\begin{table}[htbp]
+\centering
+\caption{Lockdown 2020 vs 2019: observed changes and the \PM change explained by the \NOx drop.}
+\label{tab:lockdown}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{City} & \textbf{\PM change} & \textbf{\NOtwo change} & \textbf{\NOx change} & \textbf{\makecell{\PM change predicted\\by Model B}}\\
+\midrule
+Ahmedabad & $-65.4\pc$ & $-70.3\pc$ & $-72.8\pc$ & $-21.7\pc$\\
+Bengaluru & $-49.3\pc$ & $-56.6\pc$ & $-52.4\pc$ & $-17.3\pc$\\
+Chennai   & $-62.1\pc$ & $-51.0\pc$ & $-46.4\pc$ & $-14.9\pc$\\
+Delhi     & $-49.8\pc$ & $-59.0\pc$ & $-62.0\pc$ & $-19.0\pc$\\
+Hyderabad & $-23.6\pc$ & $-29.8\pc$ & $-17.9\pc$ & $-5.0\pc$\\
+Kolkata   & $-48.4\pc$ & $-64.8\pc$ & $-56.6\pc$ & $-21.7\pc$\\
+Lucknow   & $-44.4\pc$ & $-57.7\pc$ & $-55.4\pc$ & $-7.5\pc$\\
+Mumbai    & $+5.4\pc$  & $-63.3\pc$ & $-58.0\pc$ & $-87.1\pc$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\textwidth]{lockdown_change.png}
+\caption{Observed change in \PM, \NOtwo and CO during the 2020 lockdown.}
+\label{fig:lockdown}
+\end{figure}
+
+In most cities \NOtwo and \NOx fell by 50--70\pc, which confirms that they track traffic. \PM also fell sharply, but Model B attributes only between 5 and 22 percentage points of it to the \NOx drop: the rest is explained by the other activities that stopped during the lockdown (industry, construction). This is consistent with the common finding that traffic is only one of several \PM sources. Mumbai is an outlier (\PM rose slightly while \NOx fell; the model over-predicts the drop there because Mumbai combines high \NOx with low \PM). The agent is therefore realistic about what traffic measures can achieve.
+
+% =============================================================================
+\section{Agent 3 -- Health Alert Agent (Logistic Regression)}
+% =============================================================================
+\subsection{Model}
+
+Logistic regression estimates the probability of a binary event with a sigmoid of a weighted sum of the inputs. The event here is ``tomorrow's AQI is Poor or worse (AQI $>$ 200)''. Inputs (10 features): today's \PM, \NOtwo, \NOx, CO, SO\textsubscript{2}, O\textsubscript{3}, the LSTM forecast of tomorrow's \PM and \NOtwo (this is how the agent uses the output of Agent~1), and the season (sin/cos). Features are log-transformed and standardised; classes are balanced with class weights because only about 15\pc of test days are `Poor or worse'.
+
+The probability $p$ is turned into an alert level:
+
+\begin{table}[htbp]
+\centering
+\caption{Alert levels.}
+\label{tab:levels}
+\small
+\begin{tabularx}{\textwidth}{L{0.2\textwidth}L{0.3\textwidth}Y}
+\toprule
+\textbf{Level} & \textbf{Condition} & \textbf{Advice}\\
+\midrule
+0 -- Normal & $p < 30\pc$ & No action.\\
+1 -- Advisory & $30\pc \leq p < 60\pc$ & Sensitive groups reduce prolonged outdoor effort.\\
+2 -- Health alert & $p \geq 60\pc$ & Everyone limits outdoor activity; traffic restrictions recommended.\\
+3 -- Emergency & forecast \PM $>$ 250 \ugm (Severe band) & Avoid all outdoor activity; strong traffic restrictions.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Results}
+
+\begin{table}[htbp]
+\centering
+\caption{Alert agent on the test year (7,152 city-days).}
+\label{tab:alert}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Logistic regression} & \textbf{Baseline ``tomorrow = today''}\\
+\midrule
+Accuracy & 0.952 & 0.946\\
+Precision & 0.802 & --\\
+Recall (Poor days detected) & 0.914 & 0.821\\
+F1-score & 0.854 & 0.824\\
+ROC AUC & 0.984 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The agent detects 91.4\pc of the days that really were Poor or worse, against 82.1\pc for the baseline. For a health alert, a high recall matters more than precision: missing a dangerous day (95 cases) is worse than a false alarm (248 cases).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{alert_confusion.png}
+\caption{Confusion matrix of the alert agent (threshold 0.5).}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{alert_roc.png}
+\caption{ROC curve of the alert agent.}
+\label{fig:roc}
+\end{figure}
+
+The largest standardised coefficient is the LSTM forecast of \PM (3.732), far ahead of today's \PM (0.216). This shows that the alert agent relies mainly on the forecasting agent -- the cooperation between agents is useful.
+
+% =============================================================================
+\section{Agent 4 -- Coordinator Agent}
+% =============================================================================
+
+The coordinator receives the alert and the effect of each measure, then applies these rules:
+\begin{itemize}
+  \item Level 0: no restriction.
+  \item Level 1: peak-hour restriction (light, advisory measure).
+  \item Level 2: the lightest measure, among peak-hour restriction and odd-even, that brings the forecast \PM to 90~\ugm or less (upper limit of `Moderate'); if none is enough, odd-even.
+  \item Level 3: same search, also allowing the non-essential car ban; if none is enough, the ban.
+\end{itemize}
+
+When no allowed measure is enough, the coordinator says so explicitly in its decision (``traffic explains only part of \PM'') and relies on the health advice. This avoids promising an effect that the data do not support.
+
+% =============================================================================
+\section{Interface and Demonstration}
+% =============================================================================
+
+The interface is a Streamlit web application (\file{app.py}) that runs in the browser. It has six tabs:
+\begin{itemize}
+  \item \textbf{Full pipeline:} choose a city and a date from the dataset (the 14 previous days are loaded and can be edited) or type manual values; the four agents run and the page shows the alert level, the forecast with the real values when they exist, the restriction options, the coordinator's decision and the full list of messages between agents.
+  \item \textbf{Forecasting agent:} run the LSTM alone on any 14-day window.
+  \item \textbf{Traffic agent:} predict traffic density from traffic conditions, and simulate any measure (or a custom \% reduction) on given pollution levels.
+  \item \textbf{Alert agent:} type today's values and a forecast, get the probability and the alert level.
+  \item \textbf{Model performance:} test metrics and figures.
+  \item \textbf{How it works:} architecture summary and suggested test cases.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{app_pipeline.png}
+\caption{Interface -- full pipeline for Delhi on 2 November 2019.}
+\label{fig:app1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{app_traffic.png}
+\caption{Interface -- Traffic Correlation Agent tab.}
+\label{fig:app2}
+\end{figure}
+
+Table~\ref{tab:scenarios} lists the results of the full pipeline on several real situations from the test year.
+
+\begin{table}[htbp]
+\centering
+\caption{Demonstration scenarios (full pipeline).}
+\label{tab:scenarios}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.16\textwidth}L{0.12\textwidth}L{0.1\textwidth}L{0.105\textwidth}L{0.15\textwidth}Y@{}}
+\toprule
+\textbf{City / today} & \textbf{Forecast \PM (day $+1$)} & \textbf{Real \PM (day $+1$)} & \textbf{P(Poor+)} & \textbf{Alert level} & \textbf{Coordinator decision}\\
+\midrule
+Delhi 2019-11-02 & 265.1 & 582.3 & 100.0\pc & Level 3 -- Emergency & Ban on non-essential car trips (cars $-90\pc$)\\
+Delhi 2020-01-10 & 162.8 & 151.1 & 98.2\pc & Level 2 -- Health alert & Odd-even plate scheme (cars $-50\pc$ all day)\\
+Lucknow 2019-12-20 & 158.4 & 215.0 & 98.7\pc & Level 2 -- Health alert & Odd-even plate scheme (cars $-50\pc$ all day)\\
+Mumbai 2019-12-15 & 69.2 & 89.5 & 36.9\pc & Level 1 -- Advisory & Cars $-50\pc$ at peak hours\\
+Delhi 2019-03-15 & 77.8 & 68.6 & 47.2\pc & Level 1 -- Advisory & Cars $-50\pc$ at peak hours\\
+Bengaluru 2019-08-10 & 15.2 & 12.9 & 0.0\pc & Level 0 -- Normal & No restriction\\
+Chennai 2020-02-01 & 37.0 & 30.6 & 0.8\pc & Level 0 -- Normal & No restriction\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The system behaves sensibly: clean monsoon days (Bengaluru, Chennai) give no restriction, moderate days give an advisory, winter smog in Delhi and Lucknow gives a health alert with the odd-even scheme, and the post-Diwali episode in Delhi gives an emergency with the car ban. The Delhi case also illustrates the main limit: the real \PM (582~\ugm) was much higher than forecast, because fireworks are not visible in the previous days' data.
+
+% =============================================================================
+\section{Testing}
+% =============================================================================
+
+The script \file{test\_agents.py} runs 11 automatic tests; all pass:
+\begin{itemize}
+  \item Forecasting agent: returns 3 days, positive values, refuses a history shorter than 14 days.
+  \item Traffic agent: density inside the data range; a stronger measure gives a larger traffic cut; a reduction lowers \PM.
+  \item Alert agent: a clean day gives level 0, a smog day gives level 3.
+  \item Coordinator: messages are exchanged; Delhi smog leads to a restriction; Bengaluru monsoon leads to none.
+\end{itemize}
+
+The interface was also tested automatically (every button of every tab) with Streamlit's testing tool, and visually in a browser.
+
+% =============================================================================
+\section{Limitations and Future Work}
+% =============================================================================
+\begin{itemize}
+  \item \textbf{Traffic data:} the traffic dataset is synthetic and unrelated to the Indian cities. Real vehicle counts for the same cities and days (e.g.\ from traffic sensors or the US EPA near-road network) would allow a direct regression of pollution on traffic volume.
+  \item \textbf{Proportionality assumption:} we assume traffic \NOx changes in proportion to traffic density. In reality fleet composition (diesel trucks vs.\ electric cars) matters.
+  \item \textbf{Extreme events:} sudden spikes (fireworks, stubble burning, dust storms) are under-predicted. Adding meteorological forecasts (wind, boundary-layer height) and fire data would help.
+  \item \textbf{Data quality:} some sensors report inconsistent values (e.g.\ CO in Ahmedabad); missing data remain frequent for some cities.
+  \item \textbf{Model choices:} the subject imposes LSTM, linear and logistic regression; models such as gradient boosting or Transformers could be compared in future work.
+\end{itemize}
+
+% =============================================================================
+\section{Conclusion}
+% =============================================================================
+
+We built a working multi-agent system for air-quality monitoring that meets the requirements of Project 12. The LSTM Forecasting Agent predicts \PM and \NOtwo up to three days ahead and beats the persistence baseline at every horizon; the Logistic-Regression Health Alert Agent uses this forecast to detect 91.4\pc of the dangerous days; the Linear-Regression Traffic Correlation Agent quantifies how much each restriction measure can reduce pollution, and its estimate is consistent with the 2020 lockdown; the Coordinator Agent turns all this into a clear, graded decision. The whole system can be tested through an interactive interface. The main lesson is that traffic measures help but cannot remove a severe \PM episode on their own, which the system states openly rather than over-promising.
+
+% =============================================================================
+%  REFERENCES
+% =============================================================================
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{kaggle-air} Vopani (R.~Rao), ``Air Quality Data in India (2015--2020)'', Kaggle dataset, based on data from the Central Pollution Control Board of India.
+\bibitem{kaggle-traffic} ``Urban Traffic Density in Cities'', Kaggle dataset (\file{futuristic\_city\_traffic.csv}).
+\bibitem{lstm} S.~Hochreiter and J.~Schmidhuber, ``Long Short-Term Memory'', \emph{Neural Computation}, 9(8), 1997.
+\bibitem{cpcb} Central Pollution Control Board (India), \emph{National Air Quality Index}, 2014.
+\bibitem{sklearn} F.~Pedregosa et al., ``Scikit-learn: Machine Learning in Python'', \emph{JMLR} 12, 2011.
+\bibitem{pytorch} A.~Paszke et al., ``PyTorch: An Imperative Style, High-Performance Deep Learning Library'', \emph{NeurIPS} 2019.
+\end{thebibliography}
+
+% =============================================================================
+%  APPENDIX
+% =============================================================================
+\section*{Appendix -- How to Run the Project}
+\addcontentsline{toc}{section}{Appendix -- How to Run the Project}
+
+\begin{lstlisting}
+pip install -r requirements.txt
+streamlit run app.py          # interface (or double-click run_app.bat on Windows)
+python train.py               # retrain all agents (needs the data/ folder)
+python test_agents.py         # automatic tests
+\end{lstlisting}
+
+Project structure: \file{agents/} (one file per agent + \file{data\_utils.py}), \file{train.py}, \file{test\_agents.py}, \file{app.py}, \file{models/} (trained models and metrics), \file{figures/}, \file{report/}, \file{presentation/}, \file{data/} (Kaggle CSV files).
+
+\end{document}
