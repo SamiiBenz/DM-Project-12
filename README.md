@@ -22,6 +22,13 @@ On Windows you can also double-click `run_app.bat`.
 
 The trained models are already in `models/`, so the interface works even without the `data/` folder.
 
+## Demo notebook
+
+`Project12_Demo.ipynb` walks through the whole project: the two datasets, each agent with its results,
+the full multi-agent pipeline on real cases, the automatic tests, and at the end it launches the interface.
+It is saved with its outputs, so it can be read directly on GitHub. To run it, open it in Jupyter
+(e.g. Anaconda) from the project folder and choose *Run All*.
+
 ## Data
 
 Both datasets come from **Kaggle**. GitHub refuses files larger than 100 MiB (and the website upload accepts only 25 MiB per file), so the `data/` folder of this repository does **not** contain the complete datasets. It only contains the two files the project uses, one of them compressed:
@@ -52,9 +59,10 @@ agents/            the four agents (one file each) + data_utils.py
 train.py           training + evaluation + figures
 test_agents.py     automatic tests
 app.py             Streamlit interface
+Project12_Demo.ipynb  step-by-step demo notebook (runs the app at the end)
 models/            trained models, metrics.json, history used by the app
 figures/           charts used in the report
-report/            project report (Word + PDF)
+report/            project report (Word + PDF; LaTeX version in report/latex/)
 presentation/      PowerPoint
 data/              the two Kaggle files used (see "Data")
 ```
